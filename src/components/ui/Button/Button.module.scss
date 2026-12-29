@@ -40,6 +40,26 @@
   }
 }
 
+.dark {
+  background: var(--color-black);
+  color: var(--color-cream);
+
+  &:hover {
+    background: var(--color-charcoal);
+  }
+}
+
+.outlineDark {
+  border-color: var(--color-black);
+  background: transparent;
+  color: var(--color-black);
+
+  &:hover {
+    background: var(--color-black);
+    color: var(--color-cream);
+  }
+}
+
 .text {
   min-height: auto;
   padding: 0;

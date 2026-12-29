@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRef, type MouseEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import styles from "./Button.module.scss";
 
-type ButtonVariant = "primary" | "secondary" | "text";
+type ButtonVariant = "primary" | "secondary" | "dark" | "outlineDark" | "text";
 
 type ButtonProps = {
   children: React.ReactNode;
@@ -14,6 +14,10 @@ type ButtonProps = {
   type?: "button" | "submit";
   onClick?: () => void;
   className?: string;
+  /** Le lien télécharge un fichier du site. */
+  download?: boolean;
+  /** Le lien ouvre un fichier du site dans un nouvel onglet. */
+  newTab?: boolean;
   "data-cursor"?: string;
 };
 
@@ -24,14 +28,17 @@ export function Button({
   type = "button",
   onClick,
   className,
+  download = false,
+  newTab = false,
   "data-cursor": dataCursor
 }: ButtonProps) {
   const ref = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
   const classNames = [styles.button, styles[variant], className].filter(Boolean).join(" ");
+  const Icon = download ? Download : ArrowUpRight;
   const content = (
     <>
       <span>{children}</span>
-      <ArrowUpRight aria-hidden="true" size={18} strokeWidth={2.25} />
+      <Icon aria-hidden="true" size={18} strokeWidth={2.25} />
     </>
   );
 
@@ -57,6 +64,25 @@ export function Button({
     }
     el.style.transform = "";
   };
+
+  // Les fichiers statiques passent par <a> : next/link est réservé aux routes.
+  if (href && (download || newTab)) {
+    return (
+      <a
+        ref={ref as React.RefObject<HTMLAnchorElement>}
+        className={classNames}
+        href={href}
+        download={download || undefined}
+        target={newTab ? "_blank" : undefined}
+        rel={newTab ? "noopener" : undefined}
+        data-cursor={dataCursor}
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+      >
+        {content}
+      </a>
+    );
+  }
 
   if (href) {
     return (

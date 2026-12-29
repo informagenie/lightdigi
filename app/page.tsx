@@ -9,6 +9,7 @@ import { Intro } from "@/src/components/sections/Intro/Intro";
 import { SelectedWorks } from "@/src/components/sections/SelectedWorks/SelectedWorks";
 import { Services } from "@/src/components/sections/Services/Services";
 import { Team } from "@/src/components/sections/Team/Team";
+import { Top100 } from "@/src/components/sections/Top100/Top100";
 import { WhyLight } from "@/src/components/sections/WhyLight/WhyLight";
 import { CustomCursor } from "@/src/components/ui/CustomCursor/CustomCursor";
 
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <ClientMarquee />
         <Clients />
+        <Top100 />
         <Intro />
         <Services />
         <SelectedWorks />

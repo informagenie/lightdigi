@@ -1,0 +1,116 @@
+// Aplat orange : la couverture noire du document s'y détache nettement.
+.section {
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 8vw, 8rem);
+  background: var(--color-orange);
+  color: var(--color-black);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 6rem);
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.label {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-black);
+  font-size: clamp(2.35rem, 4.8vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.body {
+  max-width: 34rem;
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.details {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+// Trois pages empilées, qui s'écartent au survol
+.stack {
+  position: relative;
+  display: block;
+  width: min(74%, 380px);
+  margin-inline: auto;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.8s var(--ease-premium);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-black);
+    outline-offset: 8px;
+  }
+}
+
+.back,
+.middle {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.back {
+  transform: rotate(9deg) translateX(7%);
+}
+
+.middle {
+  transform: rotate(4.5deg) translateX(3.5%);
+}
+
+.cover {
+  position: relative;
+  box-shadow: 0 18px 40px rgba(9, 7, 6, 0.28);
+}
+
+.stack:hover,
+.stack:focus-visible {
+  .back {
+    transform: rotate(14deg) translateX(12%);
+  }
+
+  .middle {
+    transform: rotate(7deg) translateX(6%);
+  }
+
+  .cover {
+    transform: rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack img {
+    transition: none;
+  }
+}
