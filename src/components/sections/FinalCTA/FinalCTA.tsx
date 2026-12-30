@@ -10,12 +10,44 @@ import { contactContent } from "@/src/data/contact";
 import { finalCta } from "@/src/data/home";
 import styles from "./FinalCTA.module.scss";
 
-export function FinalCTA() {
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+type Problem = keyof typeof finalCta.form.errors;
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+export function FinalCTA() {
+  const [sending, setSending] = useState(false);
+  const [sentTo, setSentTo] = useState("");
+  const [problem, setProblem] = useState<Problem | null>(null);
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus("success");
+    if (sending) {
+      return;
+    }
+
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    setSending(true);
+    setSentTo("");
+    setProblem(null);
+
+    let result = "failed";
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(fields)
+      });
+      result = ((await response.json()) as { result: string }).result;
+    } catch {
+      // Réseau coupé ou réponse illisible : le message d'échec s'affiche.
+    }
+
+    setSending(false);
+    if (result === "ok") {
+      setSentTo(String(fields.email).trim());
+      form.reset();
+      return;
+    }
+    setProblem(result in finalCta.form.errors ? (result as Problem) : "failed");
   };
 
   return (
@@ -36,7 +68,7 @@ export function FinalCTA() {
               <div className={styles.row}>
                 <label className={styles.field}>
                   <span>{finalCta.form.name}</span>
-                  <input name="name" type="text" autoComplete="name" required placeholder={finalCta.form.namePlaceholder} />
+                  <input name="name" type="text" autoComplete="name" maxLength={120} required placeholder={finalCta.form.namePlaceholder} />
                 </label>
                 <label className={styles.field}>
                   <span>{finalCta.form.email}</span>
@@ -44,6 +76,7 @@ export function FinalCTA() {
                     name="email"
                     type="email"
                     autoComplete="email"
+                    maxLength={254}
                     required
                     placeholder={finalCta.form.emailPlaceholder}
                   />
@@ -52,7 +85,7 @@ export function FinalCTA() {
 
               <label className={styles.field}>
                 <span>{finalCta.form.phone}</span>
-                <input name="phone" type="tel" autoComplete="tel" placeholder={finalCta.form.phonePlaceholder} />
+                <input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={finalCta.form.phonePlaceholder} />
               </label>
 
               <label className={styles.field}>
@@ -60,23 +93,39 @@ export function FinalCTA() {
                 <textarea
                   name="message"
                   required
+                  maxLength={5000}
                   rows={5}
                   placeholder={finalCta.form.messagePlaceholder}
                 />
               </label>
 
               <div className={styles.submitRow}>
-                <Button type="submit" data-cursor="Envoyer">
-                  {finalCta.action}
+                <Button type="submit" data-cursor="Envoyer" disabled={sending}>
+                  {sending ? finalCta.form.sending : finalCta.action}
                 </Button>
-                <p className={styles.status} role="status" aria-live="polite">
-                  {status === "success" ? (
+                <div className={styles.status} role="status">
+                  {sentTo ? (
                     <>
-                      {finalCta.form.success}{" "}
+                      {finalCta.form.success} <strong>{sentTo}</strong>.
+                    </>
+                  ) : null}
+                </div>
+                <p className={styles.problem} role="alert">
+                  {problem ? finalCta.form.errors[problem] : null}
+                  {problem === "failed" ? (
+                    <>
+                      {" "}
                       <a href={`mailto:${contactContent.email}`}>{contactContent.email}</a>
                     </>
                   ) : null}
                 </p>
+              </div>
+
+              <div className={styles.trap} aria-hidden="true">
+                <label>
+                  Site web
+                  <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </label>
               </div>
             </form>
           </Reveal>

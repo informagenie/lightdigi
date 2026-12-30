@@ -2,6 +2,15 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { contactContent } from "@/src/data/contact";
 import { top100Email } from "@/src/data/top100";
+import {
+  getVisitorIp,
+  isFromAnotherSite,
+  isTooFrequent,
+  kinshasaDate,
+  parseEmail,
+  readFields,
+  reply
+} from "@/src/lib/form-request";
 import { isMailerReady, isMessageRefused, sendMail } from "@/src/lib/mailer";
 
 /** Adresse volontairement impossible à deviner : elle n'est donnée que dans l'e-mail. */
@@ -10,29 +19,6 @@ const PDF_URL =
 const COVER_URL = "https://lightdigital-consult.cd/top-100/og.jpg";
 /** Copie allégée pour la pièce jointe : beaucoup de messageries refusent les gros fichiers. */
 const ATTACHMENT = "light-digital-top-100-edition-2026.pdf";
-
-const EMAIL_PATTERN = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;.]{2,}$/;
-
-/** Freine les envois en rafale. La mémoire est propre à chaque instance du serveur. */
-const WINDOW_MS = 10 * 60 * 1000;
-const recent = new Map<string, number[]>();
-
-function isTooFrequent(key: string, max: number) {
-  const now = Date.now();
-  const calls = (recent.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
-
-  if (calls.length >= max) {
-    return true;
-  }
-  if (recent.size > 5000) {
-    recent.clear();
-  }
-  recent.set(key, [...calls, now]);
-  return false;
-}
-
-const reply = (status: number, result: "ok" | "invalid" | "tooMany" | "failed") =>
-  Response.json({ result }, { status, headers: { "cache-control": "no-store" } });
 
 function buildEmail(hasAttachment: boolean) {
   const { heading, greeting, introAttached, introLink, button, signature } = top100Email;
@@ -86,12 +72,6 @@ async function sendDocument(to: string) {
 
 /** Garde une trace de chaque demande dans la boîte de l'agence. */
 function notifyAgency(visitor: string, news: boolean) {
-  const date = new Intl.DateTimeFormat("fr-FR", {
-    dateStyle: "long",
-    timeStyle: "short",
-    timeZone: "Africa/Kinshasa"
-  }).format(new Date());
-
   return sendMail({
     to: contactContent.email,
     replyTo: visitor,
@@ -99,37 +79,32 @@ function notifyAgency(visitor: string, news: boolean) {
     text: [
       `Adresse : ${visitor}`,
       `Souhaite recevoir les actualités : ${news ? "oui" : "non"}`,
-      `Date : ${date} (heure de Kinshasa)`
+      `Date : ${kinshasaDate()}`
     ].join("\n")
   });
 }
 
 export async function POST(request: Request) {
-  const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin") {
+  if (isFromAnotherSite(request)) {
     return reply(403, "failed");
   }
 
-  const data: unknown = await request.json().catch(() => null);
-  if (!data || typeof data !== "object") {
+  const fields = await readFields(request);
+  if (!fields) {
     return reply(400, "invalid");
   }
 
-  const { email, news, website } = data as Record<string, unknown>;
-
   // Champ invisible pour les visiteurs : seul un robot le remplit.
-  if (website) {
+  if (fields.website) {
     return reply(200, "ok");
   }
 
-  const address = typeof email === "string" ? email.trim().toLowerCase() : "";
-  if (address.length > 254 || !EMAIL_PATTERN.test(address)) {
+  const address = parseEmail(fields.email);
+  if (!address) {
     return reply(400, "invalid");
   }
 
-  const ip =
-    request.headers.get("cf-connecting-ip") ?? request.headers.get("x-nf-client-connection-ip") ?? "inconnue";
-  if (isTooFrequent(`mail:${address}`, 3) || isTooFrequent(`ip:${ip}`, 20)) {
+  if (isTooFrequent(`top100:mail:${address}`, 3) || isTooFrequent(`top100:ip:${getVisitorIp(request)}`, 20)) {
     return reply(429, "tooMany");
   }
 
@@ -140,7 +115,7 @@ export async function POST(request: Request) {
 
   const [sent, noted] = await Promise.allSettled([
     sendDocument(address),
-    notifyAgency(address, news === true)
+    notifyAgency(address, fields.news === true)
   ]);
 
   if (noted.status === "rejected") {

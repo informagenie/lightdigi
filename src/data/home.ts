@@ -141,8 +141,13 @@ export const finalCta = {
     phonePlaceholder: "+243 …",
     message: "Message",
     messagePlaceholder: "Objectifs, délais, contexte de marque…",
-    success:
-      "Merci ! L'envoi en ligne sera activé prochainement. En attendant, écrivez-nous directement par e-mail."
+    sending: "Envoi en cours",
+    success: "Merci, votre message est bien envoyé. Nous vous répondrons à l'adresse",
+    errors: {
+      invalid: "Vérifiez votre nom, votre e-mail et votre message, puis réessayez.",
+      tooMany: "Plusieurs messages viennent d'être envoyés. Réessayez dans dix minutes.",
+      failed: "L'envoi n'a pas abouti. Votre texte est toujours là : réessayez dans un instant, ou écrivez-nous :"
+    }
   }
 };
 
