@@ -9,7 +9,7 @@ export const top100Document = {
   coverAlt:
     "Couverture du Top 100, édition 2026 : les 100 personnalités congolaises qui font bouger les lignes de la communication, du marketing et du digital",
   shareImage: "/top-100/og.jpg",
-  details: ["PDF", "14 pages", "9,4 Mo"]
+  details: ["PDF", "14 pages", "9,5 Mo"]
 };
 
 export const top100SectionContent = {
