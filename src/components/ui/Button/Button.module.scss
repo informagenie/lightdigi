@@ -19,6 +19,11 @@
   svg {
     flex: 0 0 auto;
   }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
 }
 
 .primary {

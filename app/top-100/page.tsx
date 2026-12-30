@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Download } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Header } from "@/src/components/navigation/Header/Header";
 import { Footer } from "@/src/components/sections/Footer/Footer";
-import { Button } from "@/src/components/ui/Button/Button";
 import { Container } from "@/src/components/ui/Container/Container";
+import { PdfRequestForm } from "@/src/components/ui/PdfRequestForm/PdfRequestForm";
 import { Reveal } from "@/src/components/ui/Reveal/Reveal";
 import { SectionHeading } from "@/src/components/ui/SectionHeading/SectionHeading";
 import {
@@ -55,15 +55,7 @@ export default function Top100Page() {
             />
             <Reveal delay={0.2}>
               <p className={styles.lead}>{top100PageContent.lead}</p>
-              <div className={styles.actions}>
-                <Button href={top100Document.file} download>
-                  {top100PageContent.download}
-                </Button>
-                <Button href={top100Document.file} variant="secondary" newTab>
-                  {top100PageContent.read}
-                </Button>
-              </div>
-              <p className={styles.details}>{top100Document.details.join(", ")}</p>
+              <PdfRequestForm id="recevoir" />
             </Reveal>
           </div>
           <Image
@@ -122,12 +114,7 @@ export default function Top100Page() {
             <Reveal as="ul" className={styles.previews} stagger={0.08}>
               {top100PreviewContent.pages.map((page) => (
                 <li key={page.number}>
-                  <a
-                    href={`${top100Document.file}#page=${page.number}`}
-                    target="_blank"
-                    rel="noopener"
-                    data-cursor="Lire"
-                  >
+                  <a href="#recevoir" data-cursor="Recevoir">
                     <Image
                       src={page.src}
                       alt={`Page ${page.number} du document`}
@@ -162,7 +149,7 @@ export default function Top100Page() {
           </Container>
         </section>
 
-        <a className={styles.final} href={top100Document.file} download data-cursor="PDF">
+        <a className={styles.final} href="#recevoir" data-cursor="PDF">
           <Container className={styles.finalInner}>
             <span>
               <span className={styles.finalTitle}>{top100FinalContent.title}</span>
@@ -170,7 +157,7 @@ export default function Top100Page() {
                 {top100FinalContent.body} ({top100Document.details.join(", ")})
               </span>
             </span>
-            <Download aria-hidden="true" className={styles.finalIcon} />
+            <Mail aria-hidden="true" className={styles.finalIcon} />
           </Container>
         </a>
       </main>

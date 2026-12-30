@@ -32,19 +32,6 @@
   line-height: 1.6;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 2rem;
-}
-
-.details {
-  margin: 1rem 0 0;
-  color: color-mix(in srgb, var(--color-cream) 65%, transparent);
-  font-size: 0.95rem;
-}
-
 // Fond de la couverture identique à celui de la page : le filet en marque le bord.
 .cover {
   display: block;

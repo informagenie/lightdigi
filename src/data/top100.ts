@@ -4,12 +4,11 @@
  */
 
 export const top100Document = {
-  file: "/documents/light-digital-top-100-edition-2026.pdf",
   cover: "/top-100/page-01.webp",
   coverAlt:
     "Couverture du Top 100, édition 2026 : les 100 personnalités congolaises qui font bouger les lignes de la communication, du marketing et du digital",
   shareImage: "/top-100/og.jpg",
-  details: ["PDF", "14 pages", "9,5 Mo"]
+  details: ["PDF", "14 pages"]
 };
 
 export const top100SectionContent = {
@@ -18,19 +17,50 @@ export const top100SectionContent = {
   body:
     "Porte-parole, directrices marketing, fondateurs d'agences, spécialistes du digital : nous avons réuni 100 personnalités congolaises dont le travail a marqué l'année 2026.",
   primary: "Découvrir le Top 100",
-  download: "Télécharger le PDF"
+  request: "Recevoir le PDF"
 };
 
 export const top100PageContent = {
   metaTitle: "Top 100, édition 2026",
   metaDescription:
-    "Les 100 personnalités congolaises qui font bouger les lignes de la communication, du marketing et du digital. Une sélection de Light Digital Consulting, à télécharger gratuitement.",
+    "Les 100 personnalités congolaises qui font bouger les lignes de la communication, du marketing et du digital. Une sélection de Light Digital Consulting, à recevoir gratuitement par e-mail.",
   label: "Top 100, édition 2026",
   title: "Les 100 personnalités congolaises qui font *bouger les lignes*.",
   lead:
-    "La communication, le marketing et le digital congolais ont des visages. Ce document en réunit 100, avec leur fonction et leur organisation. La plupart des noms sont cliquables et mènent au profil LinkedIn de la personne.",
-  download: "Télécharger le PDF",
-  read: "Lire en ligne"
+    "La communication, le marketing et le digital congolais ont des visages. Ce document en réunit 100, avec leur fonction et leur organisation. La plupart des noms sont cliquables et mènent au profil LinkedIn de la personne."
+};
+
+export const top100FormContent = {
+  label: "Votre adresse e-mail",
+  placeholder: "nom@entreprise.cd",
+  submit: "Recevoir le PDF",
+  sending: "Envoi en cours",
+  news: "Je veux aussi recevoir les actualités de Light Digital.",
+  note: "Le PDF arrive directement dans votre boîte mail. Nous gardons votre adresse avec votre demande.",
+  successTitle: "C'est envoyé.",
+  successBefore: "Le PDF arrive à l'adresse",
+  successAfter: "S'il n'est pas là dans quelques minutes, regardez dans vos courriers indésirables.",
+  again: "Utiliser une autre adresse",
+  errors: {
+    invalid: "Cette adresse semble incomplète. Vérifiez-la, par exemple nom@entreprise.cd.",
+    tooMany: "Plusieurs demandes viennent d'être faites. Réessayez dans dix minutes.",
+    failed: "L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous :"
+  }
+};
+
+/** E-mail reçu par la personne, avec le PDF en pièce jointe. */
+export const top100Email = {
+  subject: "Votre Top 100, édition 2026",
+  heading: "Votre Top 100 est arrivé.",
+  greeting: "Bonjour,",
+  introAttached: "Merci pour votre intérêt. Vous trouverez le document en pièce jointe.",
+  introLink: "Merci pour votre intérêt. Le document vous attend avec le bouton ci-dessous.",
+  body: [
+    "Le Top 100, édition 2026, présente les 100 personnalités congolaises qui font bouger les lignes de la communication, du marketing et du digital.",
+    "La plupart des noms sont cliquables et mènent au profil LinkedIn de la personne. Le bouton ouvre la version haute définition."
+  ],
+  button: "Lire en ligne",
+  signature: "L'équipe Light Digital Consulting"
 };
 
 export type Top100Sector = {
@@ -116,6 +146,6 @@ export const top100MethodContent = {
 };
 
 export const top100FinalContent = {
-  title: "Téléchargez le Top\u00a0100",
+  title: "Recevez le Top\u00a0100 par e-mail",
   body: "Édition 2026, République démocratique du Congo"
 };

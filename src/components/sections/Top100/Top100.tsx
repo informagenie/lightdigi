@@ -22,8 +22,8 @@ export function Top100() {
               <Button href="/top-100" variant="dark">
                 {top100SectionContent.primary}
               </Button>
-              <Button href={top100Document.file} variant="outlineDark" download>
-                {top100SectionContent.download}
+              <Button href="/top-100#recevoir" variant="outlineDark">
+                {top100SectionContent.request}
               </Button>
             </div>
             <p className={styles.details}>{top100Document.details.join(", ")}</p>
