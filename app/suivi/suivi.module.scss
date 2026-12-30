@@ -1,0 +1,217 @@
+.page {
+  min-height: 100svh;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background: var(--color-black);
+  color: var(--color-cream);
+
+  h1,
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    line-height: 1.1;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.link {
+  border: 0;
+  padding: 0.75rem 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.note {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+  line-height: 1.6;
+}
+
+.block {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1.75rem 2rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  border-block: 1px solid var(--color-line-dark);
+  padding-block: 1.75rem;
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  dt {
+    color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+    line-height: 1.35;
+  }
+
+  dd {
+    margin: 0;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-weight: 650;
+    line-height: 1;
+  }
+}
+
+.export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  padding: 0 1.4rem;
+  background: var(--color-orange);
+  color: var(--color-black);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-amber);
+  }
+}
+
+.scroll {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    border-bottom: 1px solid var(--color-line-dark);
+    padding: 0.85rem 1.5rem 0.85rem 0;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+    font-weight: 500;
+  }
+
+  :is(th, td):last-child {
+    padding-right: 0;
+    text-align: right;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+  }
+
+  // Sur téléphone, chaque personne devient un petit bloc : rien n'est caché sur le côté.
+  @media (max-width: 640px) {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: block;
+      border-bottom: 1px solid var(--color-line-dark);
+      padding-block: 1rem;
+    }
+
+    td,
+    td:last-child {
+      display: block;
+      border: 0;
+      padding: 0.15rem 0;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    td:first-child {
+      padding-bottom: 0.4rem;
+      font-weight: 650;
+    }
+
+    td[data-label]::before {
+      content: attr(data-label) " : ";
+      color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+    }
+  }
+}
+
+.failed {
+  margin-left: 0.75rem;
+  color: var(--color-amber);
+  font-size: 0.9rem;
+}
+
+.login {
+  display: grid;
+  justify-items: start;
+  max-width: 24rem;
+  margin: clamp(1rem, 10vh, 7rem) auto 0;
+
+  h1 {
+    margin-top: 1.5rem;
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+    line-height: 1.5;
+  }
+
+  label {
+    margin: 2rem 0 0.6rem;
+    font-weight: 650;
+  }
+
+  input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid color-mix(in srgb, var(--color-cream) 45%, transparent);
+    border-radius: var(--radius-pill);
+    padding: 0 1.35rem;
+    background: transparent;
+    color: var(--color-cream);
+    font: inherit;
+
+    &:focus-visible {
+      border-color: var(--color-orange);
+      outline: 2px solid var(--color-orange);
+      outline-offset: 1px;
+    }
+  }
+
+  button {
+    margin-top: 1.5rem;
+  }
+
+  .error {
+    color: var(--color-amber);
+  }
+}

@@ -1,0 +1,146 @@
+.figure {
+  // Orange de la marque, un cran plus foncé : une grande surface claire éblouit sur fond noir.
+  --bar: #e06c12;
+  --soft: color-mix(in srgb, var(--color-cream) 72%, transparent);
+
+  margin: 0;
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  margin-top: 2.25rem;
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+.ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -0.6em;
+  line-height: 1.2;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  height: 200px;
+  background:
+    linear-gradient(var(--color-line-dark) 0 0) top / 100% 1px no-repeat,
+    linear-gradient(var(--color-line-dark) 0 0) center / 100% 1px no-repeat,
+    linear-gradient(var(--soft) 0 0) bottom / 100% 1px no-repeat;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-inline: 1px;
+
+  &:hover {
+    .bar {
+      filter: brightness(1.2);
+    }
+
+    .tooltip {
+      visibility: visible;
+    }
+
+    .peak {
+      visibility: hidden;
+    }
+  }
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  max-width: 20px;
+  border-radius: 4px 4px 0 0;
+  background: var(--bar);
+}
+
+.peak {
+  position: absolute;
+  bottom: calc(100% + 0.3rem);
+  left: 50%;
+  color: var(--color-cream);
+  font-weight: 650;
+  transform: translateX(-50%);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  border: 1px solid var(--color-line-dark);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.7rem;
+  background: var(--color-charcoal);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  visibility: hidden;
+
+  &[data-side="start"] {
+    left: 0;
+    transform: none;
+  }
+
+  &[data-side="end"] {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+
+  strong {
+    color: var(--color-cream);
+  }
+}
+
+.dates {
+  display: flex;
+  grid-column: 2;
+  justify-content: space-between;
+}
+
+.details {
+  margin-top: 1.25rem;
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  table {
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--color-line-dark);
+    padding: 0.5rem 2rem 0.5rem 0;
+    text-align: left;
+  }
+
+  :is(th, td):last-child {
+    padding-right: 0;
+    text-align: right;
+  }
+}

@@ -12,10 +12,10 @@ import {
   reply
 } from "@/src/lib/form-request";
 import { isMailerReady, isMessageRefused, sendMail } from "@/src/lib/mailer";
+import { recordRequest } from "@/src/lib/top100-log";
 
 /** Adresse volontairement impossible à deviner : elle n'est donnée que dans l'e-mail. */
-const PDF_URL =
-  "https://lightdigital-consult.cd/documents/f8a44c175bbe5a90ad41/light-digital-top-100-edition-2026.pdf";
+const PDF_URL = "https://lightdigital-consult.cd/documents/f8a44c175bbe5a90ad41";
 const COVER_URL = "https://lightdigital-consult.cd/top-100/og.jpg";
 /** Copie allégée pour la pièce jointe : beaucoup de messageries refusent les gros fichiers. */
 const ATTACHMENT = "light-digital-top-100-edition-2026.pdf";
@@ -113,10 +113,12 @@ export async function POST(request: Request) {
     return reply(503, "failed");
   }
 
-  const [sent, noted] = await Promise.allSettled([
-    sendDocument(address),
-    notifyAgency(address, fields.news === true)
-  ]);
+  const news = fields.news === true;
+  const [sent, noted] = await Promise.allSettled([sendDocument(address), notifyAgency(address, news)]);
+
+  await recordRequest(address, news, sent.status === "fulfilled").catch((error) =>
+    console.error("[top-100] demande absente du suivi", error)
+  );
 
   if (noted.status === "rejected") {
     console.error("[top-100] demande non transmise à l'agence", noted.reason);
