@@ -14,9 +14,6 @@ export const metadata: Metadata = {
     template: "%s | Light Digital Consulting"
   },
   description: siteDescription,
-  alternates: {
-    canonical: "/"
-  },
   openGraph: {
     type: "website",
     locale: "fr_CD",

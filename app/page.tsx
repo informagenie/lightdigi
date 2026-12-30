@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header } from "@/src/components/navigation/Header/Header";
 import { Approach } from "@/src/components/sections/Approach/Approach";
 import { ClientMarquee } from "@/src/components/sections/ClientMarquee/ClientMarquee";
@@ -12,6 +13,10 @@ import { Team } from "@/src/components/sections/Team/Team";
 import { Top100 } from "@/src/components/sections/Top100/Top100";
 import { WhyLight } from "@/src/components/sections/WhyLight/WhyLight";
 import { CustomCursor } from "@/src/components/ui/CustomCursor/CustomCursor";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" }
+};
 
 export default function Home() {
   return (

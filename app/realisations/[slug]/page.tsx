@@ -34,7 +34,18 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: project.title,
     description: project.mission,
+    alternates: { canonical: `/realisations/${project.id}` },
     openGraph: {
+      type: "article",
+      locale: "fr_CD",
+      url: `/realisations/${project.id}`,
+      siteName: "Light Digital Consulting",
+      title: `${project.title} | Light Digital Consulting`,
+      description: project.mission,
+      images: [project.image]
+    },
+    twitter: {
+      card: "summary_large_image",
       title: `${project.title} | Light Digital Consulting`,
       description: project.mission,
       images: [project.image]

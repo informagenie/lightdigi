@@ -13,7 +13,21 @@ import styles from "./realisations.module.scss";
 
 export const metadata: Metadata = {
   title: portfolioListContent.metaTitle,
-  description: portfolioListContent.metaDescription
+  description: portfolioListContent.metaDescription,
+  alternates: { canonical: "/realisations" },
+  openGraph: {
+    type: "website",
+    locale: "fr_CD",
+    url: "/realisations",
+    siteName: "Light Digital Consulting",
+    title: portfolioListContent.metaTitle,
+    description: portfolioListContent.metaDescription
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: portfolioListContent.metaTitle,
+    description: portfolioListContent.metaDescription
+  }
 };
 
 export default function RealisationsPage() {
