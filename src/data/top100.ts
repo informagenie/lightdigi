@@ -112,11 +112,12 @@ export const top100Sectors: Top100Sector[] = [
 export const top100PreviewContent = {
   label: "Aperçu",
   title: "Feuilletez *quelques pages*.",
+  // Donner un nouveau nom aux images quand elles changent : sinon, les anciennes peuvent rester affichées.
   pages: [
-    { src: "/top-100/page-02.webp", number: 2, caption: "Secteur public" },
-    { src: "/top-100/page-05.webp", number: 5, caption: "Secteur privé" },
-    { src: "/top-100/page-12.webp", number: 12, caption: "Multilatéral et international" },
-    { src: "/top-100/page-13.webp", number: 13, caption: "Associatif et société civile" }
+    { src: "/top-100/page-02-photos.webp", number: 2, caption: "Secteur public" },
+    { src: "/top-100/page-05-photos.webp", number: 5, caption: "Secteur privé" },
+    { src: "/top-100/page-12-photos.webp", number: 12, caption: "Multilatéral et international" },
+    { src: "/top-100/page-13-photos.webp", number: 13, caption: "Associatif et société civile" }
   ]
 };
 
